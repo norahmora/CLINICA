@@ -24,3 +24,10 @@
     border-radius: 0.5rem;
   }
 }
+
+/* Línea que separa no adoptados y adoptados */
+.separador {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 2px solid var(--color-secundario);
+}

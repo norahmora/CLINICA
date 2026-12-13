@@ -9,7 +9,7 @@ const rutaArchivo = path.join(__dirname, 'animales.json');
 // Usuarios de la aplicación
 const USUARIOS = [
   { user: 'admin', pass: 'admin', role: 'admin' },
-  { user: 'voluntario', pass: '1234', role: 'voluntario' }
+  { user: 'voluntario', pass: '1234', role: 'voluntario' },
 ];
 
 // Devuelve el usuario si las credenciales son correctas (o undefined)

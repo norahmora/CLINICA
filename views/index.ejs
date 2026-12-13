@@ -10,19 +10,19 @@
   <%- include('partials/header') %>
 
   <main class="principal">
-    <%# Listado de animales: una tarjeta por cada uno %>
+    <%# Animales sin adoptar %>
     <section class="listado">
-      <% animales.forEach(function(animal) { %>
-        <article class="tarjeta">
-          <figure>
-            <img src="<%= animal.imagen %>" alt="Foto de <%= animal.nombre %>">
-          </figure>
-          <h2><%= animal.nombre %></h2>
-          <p><%= animal.especie %> · <%= animal.raza %></p>
-          <%# Edad: se pasa de meses a años y meses %>
-          <p>Edad: <%= Math.floor(animal.edadMeses / 12) %> años y <%= animal.edadMeses % 12 %> meses</p>
-          <p>Tamaño: <%= animal.tamano %></p>
-        </article>
+      <% noAdoptados.forEach(function(animal) { %>
+        <%- include('partials/tarjeta', { animal }) %>
+      <% }); %>
+    </section>
+
+    <%# Separador y animales ya adoptados %>
+    <hr class="separador">
+    <h2>ADOPTADOS</h2>
+    <section class="listado">
+      <% adoptados.forEach(function(animal) { %>
+        <%- include('partials/tarjeta', { animal }) %>
       <% }); %>
     </section>
   </main>
