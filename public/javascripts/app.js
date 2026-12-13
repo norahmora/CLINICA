@@ -37,3 +37,8 @@ const filtrar = () => {
 
 filtroTamano?.addEventListener('change', filtrar);
 ocultarAdoptados?.addEventListener('change', filtrar);
+
+// Detalle (voluntario): al cambiar la casilla de adoptado se envía el formulario
+document.querySelector('#adoptado')?.addEventListener('change', () => {
+  document.querySelector('#form-adoptado').submit();
+});

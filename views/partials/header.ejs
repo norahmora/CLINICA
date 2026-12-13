@@ -32,6 +32,7 @@
     <%# Contador de favoritos guardados en la cookie %>
     <span class="boton" aria-label="Animales favoritos">♥ <%= favoritos.length %></span>
 
-    <a href="#" class="boton">Perfil</a>
+    <%# Perfil: con sesión muestra el nombre de usuario; sin sesión lleva al login %>
+    <a href="/perfil" class="boton"><%= usuario ? usuario.user : 'Perfil' %></a>
   </nav>
 </header>

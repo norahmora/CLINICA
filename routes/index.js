@@ -2,6 +2,7 @@ var express = require('express');
 var router = express.Router();
 var createError = require('http-errors');
 const datos = require('../data/data');
+const { estaLogueado, esVoluntario } = require('../middleware/auth');
 
 /* GET / — HU1: listado (no adoptados y adoptados). HU3: filtro ?especie=. HU4: búsqueda ?q= por nombre o especie */
 router.get('/', function(req, res, next) {
@@ -39,6 +40,15 @@ router.get('/animal/:id', function(req, res, next) {
   res.render('animal', { animal });
 });
 
+/* POST /animal/:id/adoptado — HU9: un voluntario marca o desmarca un animal como adoptado */
+router.post('/animal/:id/adoptado', estaLogueado, esVoluntario, function(req, res, next) {
+  const animal = datos.actualizarAnimal(req.params.id, { adoptado: req.body.adoptado === 'on' });
+  if (!animal) {
+    return next(createError(404, 'No existe ningún animal con ese id'));
+  }
+  res.redirect('/animal/' + animal.id);
+});
+
 /* POST /favoritos/:id — HU6: marcar o desmarcar un animal como favorito (se guarda en una cookie) */
 router.post('/favoritos/:id', function(req, res, next) {
   const id = Number(req.params.id);
@@ -53,6 +63,33 @@ router.post('/favoritos/:id', function(req, res, next) {
   }
   res.cookie('favoritos', favoritos);
   res.redirect('/animal/' + id);
+});
+
+/* GET /login — HU7: formulario de inicio de sesión */
+router.get('/login', function(req, res, next) {
+  res.render('login', { error: null });
+});
+
+/* POST /login — HU7: comprobar usuario y contraseña y guardar la sesión */
+router.post('/login', function(req, res, next) {
+  const usuario = datos.validateUser(req.body.user, req.body.pass);
+  if (!usuario) {
+    return res.render('login', { error: 'Usuario o contraseña incorrectos' });
+  }
+  req.session.usuario = { user: usuario.user, role: usuario.role };
+  res.redirect('/perfil');
+});
+
+/* GET /perfil — HU8: ver el perfil (solo con sesión iniciada) */
+router.get('/perfil', estaLogueado, function(req, res, next) {
+  res.render('perfil');
+});
+
+/* POST /logout — HU8: cerrar sesión y volver al inicio */
+router.post('/logout', function(req, res, next) {
+  req.session.destroy(function() {
+    res.redirect('/');
+  });
 });
 
 module.exports = router;

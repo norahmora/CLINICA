@@ -3,6 +3,7 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+const session = require('express-session');
 
 var indexRouter = require('./routes/index');
 const datos = require('./data/data');
@@ -17,13 +18,20 @@ app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
+// Sesiones: guardan el usuario que ha iniciado sesión
+app.use(session({
+  secret: 'refugio-secreto',
+  resave: false,
+  saveUninitialized: false
+}));
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Especies del JSON, especie elegida y favoritos (cookie), disponibles en todas las vistas
+// Especies, especie elegida, favoritos (cookie) y usuario de la sesión, disponibles en todas las vistas
 app.use(function(req, res, next) {
   res.locals.especies = datos.obtenerDistintos('especie');
   res.locals.especieElegida = req.query.especie;
   res.locals.favoritos = req.cookies.favoritos || [];
+  res.locals.usuario = req.session.usuario;
   next();
 });
 

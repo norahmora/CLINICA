@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil · Refugio de Animales</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main class="principal">
+    <%# Datos del usuario de la sesión (llega por res.locals.usuario) %>
+    <h1>Mi perfil</h1>
+    <p>Usuario: <%= usuario.user %></p>
+    <p>Rol: <%= usuario.role %></p>
+
+    <%# Cerrar sesión: formulario POST a /logout %>
+    <form action="/logout" method="post">
+      <button type="submit" class="boton">Cerrar sesión</button>
+    </form>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/javascripts/app.js"></script>
+</body>
+</html>

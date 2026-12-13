@@ -44,6 +44,16 @@
         </dl>
       </div>
 
+      <%# Solo voluntarios: casilla para marcar el animal como adoptado (se envía al cambiarla) %>
+      <% if (usuario && usuario.role === 'voluntario') { %>
+        <form action="/animal/<%= animal.id %>/adoptado" method="post" id="form-adoptado">
+          <label for="adoptado">
+            <input type="checkbox" id="adoptado" name="adoptado" <%= animal.adoptado ? 'checked' : '' %>>
+            Adoptado
+          </label>
+        </form>
+      <% } %>
+
       <%# Vacunas %>
       <h2>Vacunas</h2>
       <ul>
