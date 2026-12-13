@@ -1,8 +1,12 @@
-/* Variables globales */
+/* Variables globales: colores pastel y tipografías */
 :root {
-  --color-principal: #2e7d6b;
-  --color-texto: #222;
-  --color-fondo: #f5f5f5;
+  --color-principal: #a8d8c8;
+  --color-secundario: #f6c6d0;
+  --color-acento: #fde2b3;
+  --color-texto: #3b3b4f;
+  --color-fondo: #fdf8f3;
   --color-claro: #fff;
+  --fuente-titulos: Georgia, 'Times New Roman', serif;
+  --fuente-texto: Arial, Helvetica, sans-serif;
   --ancho-maximo: 60rem;
 }
