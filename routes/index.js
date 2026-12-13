@@ -3,12 +3,17 @@ var router = express.Router();
 var createError = require('http-errors');
 const datos = require('../data/data');
 
-/* GET / — HU1: listado de animales (no adoptados y adoptados). HU3: filtro por especie con ?especie= */
+/* GET / — HU1: listado (no adoptados y adoptados). HU3: filtro ?especie=. HU4: búsqueda ?q= por nombre o especie */
 router.get('/', function(req, res, next) {
   let animales = datos.obtenerAnimales();
   const especie = req.query.especie;
   if (especie) {
     animales = animales.filter((a) => a.especie === especie);
+  }
+  const busqueda = req.query.q;
+  if (busqueda) {
+    const texto = busqueda.toLowerCase();
+    animales = animales.filter((a) => a.nombre.toLowerCase().includes(texto) || a.especie.toLowerCase().includes(texto));
   }
   const noAdoptados = animales.filter((a) => !a.adoptado);
   const adoptados = animales.filter((a) => a.adoptado);
