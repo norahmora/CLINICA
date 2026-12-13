@@ -39,4 +39,20 @@ router.get('/animal/:id', function(req, res, next) {
   res.render('animal', { animal });
 });
 
+/* POST /favoritos/:id — HU6: marcar o desmarcar un animal como favorito (se guarda en una cookie) */
+router.post('/favoritos/:id', function(req, res, next) {
+  const id = Number(req.params.id);
+  if (!datos.obtenerAnimalPorId(id)) {
+    return next(createError(404, 'No existe ningún animal con ese id'));
+  }
+  let favoritos = req.cookies.favoritos || [];
+  if (favoritos.includes(id)) {
+    favoritos = favoritos.filter((f) => f !== id);
+  } else {
+    favoritos.push(id);
+  }
+  res.cookie('favoritos', favoritos);
+  res.redirect('/animal/' + id);
+});
+
 module.exports = router;

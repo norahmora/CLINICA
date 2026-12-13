@@ -19,7 +19,14 @@
         <figure class="detalle-foto">
           <div class="detalle-acciones">
             <button type="button" class="boton" id="ver-foto" aria-label="Ver foto en grande">👁</button>
-            <button type="button" class="boton" aria-label="Añadir a favoritos">♡</button>
+            <%# Favorito: el formulario marca o desmarca y la página se recarga %>
+            <form action="/favoritos/<%= animal.id %>" method="post">
+              <% if (favoritos.includes(animal.id)) { %>
+                <button type="submit" class="boton" aria-label="Quitar de favoritos">♥</button>
+              <% } else { %>
+                <button type="submit" class="boton" aria-label="Añadir a favoritos">♡</button>
+              <% } %>
+            </form>
           </div>
           <img src="<%= animal.imagen %>" alt="Foto de <%= animal.nombre %>">
         </figure>

@@ -19,10 +19,11 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Especies del JSON y especie elegida, disponibles en todas las vistas (desplegable del header)
+// Especies del JSON, especie elegida y favoritos (cookie), disponibles en todas las vistas
 app.use(function(req, res, next) {
   res.locals.especies = datos.obtenerDistintos('especie');
   res.locals.especieElegida = req.query.especie;
+  res.locals.favoritos = req.cookies.favoritos || [];
   next();
 });
 
