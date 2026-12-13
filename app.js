@@ -5,6 +5,7 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
 var indexRouter = require('./routes/index');
+const datos = require('./data/data');
 
 var app = express();
 
@@ -17,6 +18,13 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Especies del JSON y especie elegida, disponibles en todas las vistas (desplegable del header)
+app.use(function(req, res, next) {
+  res.locals.especies = datos.obtenerDistintos('especie');
+  res.locals.especieElegida = req.query.especie;
+  next();
+});
 
 app.use('/', indexRouter);
 

@@ -6,18 +6,21 @@
   <nav class="navegacion">
     <a href="#" class="boton">Veteranos</a>
 
-    <%# Desplegable de especies (todavía estático) %>
+    <%# Desplegable de especies (salen del JSON): cada enlace filtra el inicio por especie %>
     <details class="desplegable">
-      <summary class="boton">Especies</summary>
+      <%# Si hay especie elegida, el botón muestra su nombre %>
+      <summary class="boton"><%= especieElegida || 'Especies' %></summary>
       <ul class="desplegable-lista">
-        <li><a href="#">Perro</a></li>
-        <li><a href="#">Gato</a></li>
-        <li><a href="#">Conejo</a></li>
-        <li><a href="#">Pájaro</a></li>
-        <li><a href="#">Cerdo vietnamita</a></li>
-        <li><a href="#">Hurón</a></li>
+        <% especies.forEach(function(especie) { %>
+          <li><a href="/?especie=<%= especie %>"><%= especie %></a></li>
+        <% }); %>
       </ul>
     </details>
+
+    <%# Cruz para quitar el filtro: solo si hay especie elegida %>
+    <% if (especieElegida) { %>
+      <a href="/" class="boton" aria-label="Quitar filtro de especie">✕</a>
+    <% } %>
 
     <%# Buscador (todavía sin funcionalidad) %>
     <form class="buscador" action="#" method="get">

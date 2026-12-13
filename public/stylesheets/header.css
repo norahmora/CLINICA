@@ -41,7 +41,17 @@
   }
 }
 
+/* El desplegable es la referencia para colocar su lista */
+.desplegable {
+  position: relative;
+}
+
+/* La lista flota encima del header y del contenido, sin agrandar el header */
 .desplegable-lista {
+  position: absolute;
+  z-index: 10;
+  min-width: 12rem;
+  border: 1px solid var(--color-texto);
   list-style-type: none;
   margin: 0.25rem 0 0;
   padding: 0.5rem;
