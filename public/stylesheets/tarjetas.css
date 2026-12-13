@@ -55,3 +55,9 @@
     margin: 0.5rem 0;
   }
 }
+
+/* Grupo de botones en fila (Filtrar y +, Añadir y Cancelar) */
+.barra-acciones {
+  display: flex;
+  gap: 0.5rem;
+}

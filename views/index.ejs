@@ -14,23 +14,30 @@
     <section class="barra-filtros">
       <p>Mostrando <span id="contador"><%= total %></span> animales</p>
 
-      <details class="desplegable">
-        <summary class="boton">Filtrar</summary>
-        <div class="desplegable-lista">
-          <label for="filtro-tamano">Tamaño</label>
-          <select id="filtro-tamano" name="tamano">
-            <option value="">Todos</option>
-            <% tamanos.forEach(function(tamano) { %>
-              <option value="<%= tamano %>"><%= tamano %></option>
-            <% }); %>
-          </select>
+      <div class="barra-acciones">
+        <details class="desplegable">
+          <summary class="boton">Filtrar</summary>
+          <div class="desplegable-lista">
+            <label for="filtro-tamano">Tamaño</label>
+            <select id="filtro-tamano" name="tamano">
+              <option value="">Todos</option>
+              <% tamanos.forEach(function(tamano) { %>
+                <option value="<%= tamano %>"><%= tamano %></option>
+              <% }); %>
+            </select>
 
-          <label for="ocultar-adoptados">
-            <input type="checkbox" id="ocultar-adoptados" name="ocultarAdoptados">
-            Ocultar adoptados
-          </label>
-        </div>
-      </details>
+            <label for="ocultar-adoptados">
+              <input type="checkbox" id="ocultar-adoptados" name="ocultarAdoptados">
+              Ocultar adoptados
+            </label>
+          </div>
+        </details>
+
+        <%# Botón para dar de alta un animal: solo administradores %>
+        <% if (usuario && usuario.role === 'admin') { %>
+          <button type="button" class="boton" id="abrir-alta" aria-label="Añadir animal">+</button>
+        <% } %>
+      </div>
     </section>
 
     <%# Animales sin adoptar %>
@@ -50,6 +57,71 @@
         <% }); %>
       </section>
     </div>
+    <%# Modal de alta (solo administradores). data-con-errores indica si hay que abrirlo al cargar %>
+    <% if (usuario && usuario.role === 'admin') { %>
+      <dialog id="modal-alta" class="modal" data-con-errores="<%= errores.length > 0 %>">
+        <h2>Nuevo animal</h2>
+
+        <%# Errores (del servidor o del JavaScript), todos seguidos en un párrafo %>
+        <p id="mensaje-errores" class="error"><%= errores.join('. ') %></p>
+
+        <%# Formulario: los name coinciden con las claves del JSON %>
+        <form action="/animales/nuevo" method="post" class="formulario" id="form-alta">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" value="<%= valores.nombre || '' %>">
+
+          <label for="especie">Especie</label>
+          <select id="especie" name="especie">
+            <option value="">Elige una</option>
+            <% especies.forEach(function(especie) { %>
+              <option value="<%= especie %>" <%= valores.especie === especie ? 'selected' : '' %>><%= especie %></option>
+            <% }); %>
+          </select>
+
+          <label for="raza">Raza</label>
+          <input type="text" id="raza" name="raza" value="<%= valores.raza || '' %>">
+
+          <label for="sexo">Sexo</label>
+          <select id="sexo" name="sexo">
+            <option value="">Elige uno</option>
+            <% sexos.forEach(function(sexo) { %>
+              <option value="<%= sexo %>" <%= valores.sexo === sexo ? 'selected' : '' %>><%= sexo %></option>
+            <% }); %>
+          </select>
+
+          <label for="tamano">Tamaño</label>
+          <select id="tamano" name="tamano">
+            <option value="">Elige uno</option>
+            <% tamanos.forEach(function(tamano) { %>
+              <option value="<%= tamano %>" <%= valores.tamano === tamano ? 'selected' : '' %>><%= tamano %></option>
+            <% }); %>
+          </select>
+
+          <label for="edadMeses">Edad (en meses)</label>
+          <input type="number" id="edadMeses" name="edadMeses" value="<%= valores.edadMeses || '' %>">
+
+          <label for="peso">Peso (kg)</label>
+          <input type="number" id="peso" name="peso" step="0.1" value="<%= valores.peso || '' %>">
+
+          <label for="fechaIngreso">Fecha de ingreso</label>
+          <input type="date" id="fechaIngreso" name="fechaIngreso" value="<%= valores.fechaIngreso || '' %>">
+
+          <label for="vacunas">Vacunas (separadas por comas)</label>
+          <input type="text" id="vacunas" name="vacunas" value="<%= valores.vacunas || '' %>">
+
+          <label for="historia">Historia</label>
+          <textarea id="historia" name="historia"><%= valores.historia || '' %></textarea>
+
+          <label for="imagen">URL de la imagen (opcional)</label>
+          <input type="url" id="imagen" name="imagen" value="<%= valores.imagen || '' %>">
+
+          <div class="barra-acciones">
+            <button type="submit" class="boton">Añadir</button>
+            <button type="button" class="boton" id="cerrar-alta">Cancelar</button>
+          </div>
+        </form>
+      </dialog>
+    <% } %>
   </main>
 
   <%- include('partials/footer') %>

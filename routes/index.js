@@ -20,7 +20,8 @@ function datosInicio(req) {
   const adoptados = animales.filter((a) => a.adoptado);
   const total = animales.length;
   const tamanos = datos.obtenerDistintos('tamano');
-  return { noAdoptados, adoptados, total, tamanos, errores: [], valores: {} };
+  const sexos = datos.obtenerDistintos('sexo');
+  return { noAdoptados, adoptados, total, tamanos, sexos, errores: [], valores: {} };
 }
 
 /* GET / — HU1: listado (no adoptados y adoptados). HU3: filtro ?especie=. HU4: búsqueda ?q= por nombre o especie */
