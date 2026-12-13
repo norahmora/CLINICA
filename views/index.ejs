@@ -10,6 +10,29 @@
   <%- include('partials/header') %>
 
   <main class="principal">
+    <%# Barra superior: contador de animales visibles y botón de filtros %>
+    <section class="barra-filtros">
+      <p>Mostrando <span id="contador"><%= total %></span> animales</p>
+
+      <details class="desplegable">
+        <summary class="boton">Filtrar</summary>
+        <div class="desplegable-lista">
+          <label for="filtro-tamano">Tamaño</label>
+          <select id="filtro-tamano" name="tamano">
+            <option value="">Todos</option>
+            <% tamanos.forEach(function(tamano) { %>
+              <option value="<%= tamano %>"><%= tamano %></option>
+            <% }); %>
+          </select>
+
+          <label for="ocultar-adoptados">
+            <input type="checkbox" id="ocultar-adoptados" name="ocultarAdoptados">
+            Ocultar adoptados
+          </label>
+        </div>
+      </details>
+    </section>
+
     <%# Animales sin adoptar %>
     <section class="listado">
       <% noAdoptados.forEach(function(animal) { %>
@@ -17,14 +40,16 @@
       <% }); %>
     </section>
 
-    <%# Separador y animales ya adoptados %>
-    <hr class="separador">
-    <h2>ADOPTADOS</h2>
-    <section class="listado">
-      <% adoptados.forEach(function(animal) { %>
-        <%- include('partials/tarjeta', { animal }) %>
-      <% }); %>
-    </section>
+    <%# Separador y animales ya adoptados (en un bloque para poder ocultarlo entero) %>
+    <div id="bloque-adoptados">
+      <hr class="separador">
+      <h2>ADOPTADOS</h2>
+      <section class="listado">
+        <% adoptados.forEach(function(animal) { %>
+          <%- include('partials/tarjeta', { animal }) %>
+        <% }); %>
+      </section>
+    </div>
   </main>
 
   <%- include('partials/footer') %>

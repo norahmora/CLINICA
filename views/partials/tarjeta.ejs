@@ -1,5 +1,6 @@
 <%# Tarjeta de un animal: imagen y datos básicos. Toda la tarjeta enlaza al detalle %>
-<article class="tarjeta">
+<%# data-* para que el JavaScript pueda filtrar sin recargar %>
+<article class="tarjeta" data-tamano="<%= animal.tamano %>" data-adoptado="<%= animal.adoptado %>">
   <a href="/animal/<%= animal.id %>" class="tarjeta-enlace">
     <figure>
       <img src="<%= animal.imagen %>" alt="Foto de <%= animal.nombre %>">

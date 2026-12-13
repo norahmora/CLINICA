@@ -17,7 +17,9 @@ router.get('/', function(req, res, next) {
   }
   const noAdoptados = animales.filter((a) => !a.adoptado);
   const adoptados = animales.filter((a) => a.adoptado);
-  res.render('index', { noAdoptados, adoptados });
+  const total = animales.length;
+  const tamanos = datos.obtenerDistintos('tamano');
+  res.render('index', { noAdoptados, adoptados, total, tamanos });
 });
 
 /* GET /veteranos — HU5: animales que llevan más de 1 año sin adoptar */

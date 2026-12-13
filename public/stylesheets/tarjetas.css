@@ -42,3 +42,16 @@
   border: 0;
   border-top: 2px solid var(--color-secundario);
 }
+
+/* Barra superior: contador a la izquierda y filtro a la derecha */
+.barra-filtros {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+
+  label {
+    display: block;
+    margin: 0.5rem 0;
+  }
+}
