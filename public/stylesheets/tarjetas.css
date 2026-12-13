@@ -12,6 +12,10 @@
   border-radius: 0.5rem;
   background-color: var(--color-claro);
 
+  &:hover {
+    background-color: var(--color-acento);
+  }
+
   figure {
     margin: 0;
   }
@@ -23,6 +27,13 @@
     object-fit: cover;
     border-radius: 0.5rem;
   }
+}
+
+/* Enlace que ocupa toda la tarjeta */
+.tarjeta-enlace {
+  display: block;
+  color: inherit;
+  text-decoration: none;
 }
 
 /* Línea que separa no adoptados y adoptados */

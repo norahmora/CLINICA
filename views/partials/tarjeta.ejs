@@ -1,11 +1,13 @@
-<%# Tarjeta de un animal: imagen y datos básicos %>
+<%# Tarjeta de un animal: imagen y datos básicos. Toda la tarjeta enlaza al detalle %>
 <article class="tarjeta">
-  <figure>
-    <img src="<%= animal.imagen %>" alt="Foto de <%= animal.nombre %>">
-  </figure>
-  <h2><%= animal.nombre %></h2>
-  <p><%= animal.especie %> · <%= animal.raza %></p>
-  <%# Edad: se pasa de meses a años y meses %>
-  <p>Edad: <%= Math.floor(animal.edadMeses / 12) %> años y <%= animal.edadMeses % 12 %> meses</p>
-  <p>Tamaño: <%= animal.tamano %></p>
+  <a href="/animal/<%= animal.id %>" class="tarjeta-enlace">
+    <figure>
+      <img src="<%= animal.imagen %>" alt="Foto de <%= animal.nombre %>">
+    </figure>
+    <h2><%= animal.nombre %></h2>
+    <p><%= animal.especie %> · <%= animal.raza %></p>
+    <%# Edad: se pasa de meses a años y meses %>
+    <p>Edad: <%= Math.floor(animal.edadMeses / 12) %> años y <%= animal.edadMeses % 12 %> meses</p>
+    <p>Tamaño: <%= animal.tamano %></p>
+  </a>
 </article>

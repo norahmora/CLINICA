@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= animal.nombre %> · Refugio de Animales</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main class="principal">
+    <%# Detalle de un animal %>
+    <article class="detalle">
+      <h1><%= animal.nombre %></h1>
+
+      <div class="detalle-contenido">
+        <%# Izquierda: botones y foto grande %>
+        <figure class="detalle-foto">
+          <div class="detalle-acciones">
+            <button type="button" class="boton" id="ver-foto" aria-label="Ver foto en grande">👁</button>
+            <button type="button" class="boton" aria-label="Añadir a favoritos">♡</button>
+          </div>
+          <img src="<%= animal.imagen %>" alt="Foto de <%= animal.nombre %>">
+        </figure>
+
+        <%# Derecha: tabla de datos (dt = nombre del dato, dd = valor) %>
+        <dl class="detalle-datos">
+          <dt>Especie</dt><dd><%= animal.especie %></dd>
+          <dt>Raza</dt><dd><%= animal.raza %></dd>
+          <dt>Sexo</dt><dd><%= animal.sexo %></dd>
+          <dt>Edad</dt><dd><%= Math.floor(animal.edadMeses / 12) %> años y <%= animal.edadMeses % 12 %> meses</dd>
+          <dt>Peso</dt><dd><%= animal.peso %> kg</dd>
+          <dt>Tamaño</dt><dd><%= animal.tamano %></dd>
+          <dt>Fecha de ingreso</dt><dd><%= animal.fechaIngreso %></dd>
+          <dt>Estado</dt><dd><%= animal.adoptado ? 'Adoptado' : 'En adopción' %></dd>
+        </dl>
+      </div>
+
+      <%# Vacunas %>
+      <h2>Vacunas</h2>
+      <ul>
+        <% animal.vacunas.forEach(function(vacuna) { %>
+          <li><%= vacuna %></li>
+        <% }); %>
+      </ul>
+
+      <%# Historia: el JSON trae HTML, por eso se muestra sin escapar %>
+      <h2>Historia</h2>
+      <%- animal.historia %>
+    </article>
+
+    <%# Ventana modal con la foto en grande %>
+    <dialog id="modal-foto" class="modal">
+      <img src="<%= animal.imagen %>" alt="Foto de <%= animal.nombre %> en grande">
+      <button type="button" class="boton" id="cerrar-foto">Cerrar</button>
+    </dialog>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/javascripts/app.js"></script>
+</body>
+</html>

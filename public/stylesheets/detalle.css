@@ -1,0 +1,69 @@
+/* Página de detalle de un animal */
+.detalle-contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.detalle-foto {
+  flex: 1;
+  margin: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    border-radius: 0.5rem;
+    object-fit: cover;
+  }
+}
+
+/* Barra con el ojo a un lado y favoritos al otro */
+.detalle-acciones {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+/* Tabla de datos con grid: nombre del dato | valor */
+.detalle-datos {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin: 0;
+  border: 1px solid var(--color-principal);
+  border-radius: 0.5rem;
+  background-color: var(--color-claro);
+
+  dt,
+  dd {
+    margin: 0;
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--color-principal);
+  }
+
+  dt {
+    font-weight: bold;
+    background-color: var(--color-principal);
+  }
+}
+
+/* Modal de la foto */
+.modal {
+  max-width: 90%;
+  border: 0;
+  border-radius: 0.5rem;
+
+  img {
+    display: block;
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+}
+
+/* Pantallas anchas: foto a la izquierda y datos a la derecha */
+@media (min-width: 600px) {
+  .detalle-contenido {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
