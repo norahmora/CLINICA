@@ -2,10 +2,10 @@ var express = require('express');
 var router = express.Router();
 var createError = require('http-errors');
 const datos = require('../data/data');
-const { estaLogueado, esVoluntario } = require('../middleware/auth');
+const { estaLogueado, esVoluntario, esAdmin } = require('../middleware/auth');
 
-/* GET / — HU1: listado (no adoptados y adoptados). HU3: filtro ?especie=. HU4: búsqueda ?q= por nombre o especie */
-router.get('/', function(req, res, next) {
+/* Prepara los datos de la página de inicio (se usa en GET / y al volver con errores del alta) */
+function datosInicio(req) {
   let animales = datos.obtenerAnimales();
   const especie = req.query.especie;
   if (especie) {
@@ -20,7 +20,45 @@ router.get('/', function(req, res, next) {
   const adoptados = animales.filter((a) => a.adoptado);
   const total = animales.length;
   const tamanos = datos.obtenerDistintos('tamano');
-  res.render('index', { noAdoptados, adoptados, total, tamanos });
+  return { noAdoptados, adoptados, total, tamanos, errores: [], valores: {} };
+}
+
+/* GET / — HU1: listado (no adoptados y adoptados). HU3: filtro ?especie=. HU4: búsqueda ?q= por nombre o especie */
+router.get('/', function(req, res, next) {
+  res.render('index', datosInicio(req));
+});
+
+/* Valida los datos del formulario de alta. Devuelve una lista de mensajes de error (vacía si todo está bien) */
+function validarAnimal(d) {
+  const errores = [];
+  if (!d.nombre || !d.nombre.trim()) errores.push('El nombre es obligatorio');
+  if (!d.raza || !d.raza.trim()) errores.push('La raza es obligatoria');
+  if (!d.especie) errores.push('Elige una especie');
+  if (!d.sexo) errores.push('Elige el sexo');
+  if (!d.tamano) errores.push('Elige un tamaño');
+  if (!(Number(d.edadMeses) > 0)) errores.push('La edad debe ser un número mayor que 0');
+  if (!(Number(d.peso) > 0)) errores.push('El peso debe ser un número mayor que 0');
+  if (!d.fechaIngreso || new Date(d.fechaIngreso) > new Date()) errores.push('Pon una fecha que no sea futura');
+  return errores;
+}
+
+/* POST /animales/nuevo — HU10: el administrador da de alta un animal */
+router.post('/animales/nuevo', estaLogueado, esAdmin, function(req, res, next) {
+  const errores = validarAnimal(req.body);
+  if (errores.length > 0) {
+    return res.render('index', { ...datosInicio(req), errores, valores: req.body });
+  }
+  // Vacunas: el texto "Rabia, Moquillo" se convierte en la lista ['Rabia', 'Moquillo']
+  const vacunas = [];
+  const textoVacunas = req.body.vacunas || '';
+  textoVacunas.split(',').forEach((vacuna) => {
+    const limpia = vacuna.trim();
+    if (limpia !== '') {
+      vacunas.push(limpia);
+    }
+  });
+  const animal = datos.crearAnimal({ ...req.body, vacunas });
+  res.redirect('/animal/' + animal.id);
 });
 
 /* GET /veteranos — HU5: animales que llevan más de 1 año sin adoptar */

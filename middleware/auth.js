@@ -16,4 +16,12 @@ function esVoluntario(req, res, next) {
   next();
 }
 
-module.exports = { estaLogueado, esVoluntario };
+// Middleware de rol: solo deja pasar a los administradores
+function esAdmin(req, res, next) {
+  if (req.session.usuario.role !== 'admin') {
+    return next(createError(403, 'Solo un administrador puede hacer esto'));
+  }
+  next();
+}
+
+module.exports = { estaLogueado, esVoluntario, esAdmin };
