@@ -1,0 +1,5 @@
+/* Página de veteranos: fondo con corazones pequeños repetidos */
+.fondo-corazones {
+  background-image: url(/images/corazon.svg);
+  background-size: 3rem;
+}

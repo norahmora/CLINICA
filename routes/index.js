@@ -20,6 +20,14 @@ router.get('/', function(req, res, next) {
   res.render('index', { noAdoptados, adoptados });
 });
 
+/* GET /veteranos — HU5: animales que llevan más de 1 año sin adoptar */
+router.get('/veteranos', function(req, res, next) {
+  const haceUnAnio = new Date();
+  haceUnAnio.setFullYear(haceUnAnio.getFullYear() - 1);
+  const veteranos = datos.obtenerAnimales().filter((a) => !a.adoptado && new Date(a.fechaIngreso) < haceUnAnio);
+  res.render('veteranos', { veteranos });
+});
+
 /* GET /animal/:id — HU2: ver el detalle de un animal */
 router.get('/animal/:id', function(req, res, next) {
   const animal = datos.obtenerAnimalPorId(req.params.id);

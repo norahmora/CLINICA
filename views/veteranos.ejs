@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veteranos · Refugio de Animales</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<%# Clase en el body para poner el fondo de corazones solo en esta página %>
+<body class="fondo-corazones">
+  <%- include('partials/header') %>
+
+  <main class="principal">
+    <h1>Veteranos</h1>
+    <p>Animales que llevan más de un año esperando una familia.</p>
+
+    <%# Listado de veteranos o mensaje si no hay ninguno %>
+    <% if (veteranos.length) { %>
+      <section class="listado">
+        <% veteranos.forEach(function(animal) { %>
+          <%- include('partials/tarjeta', { animal }) %>
+        <% }); %>
+      </section>
+    <% } else { %>
+      <p>Ahora mismo no hay veteranos en el refugio.</p>
+    <% } %>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/javascripts/app.js"></script>
+</body>
+</html>
