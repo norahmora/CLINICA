@@ -1,0 +1,47 @@
+/* Estilos base */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  font-family: sans-serif;
+}
+
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  color: var(--color-claro);
+  background-color: var(--color-principal);
+}
+
+.navegacion {
+  display: flex;
+  gap: 1rem;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.principal {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.pie {
+  padding: 1rem;
+  text-align: center;
+  color: var(--color-claro);
+  background-color: var(--color-principal);
+}

@@ -1,0 +1,8 @@
+/* Variables globales */
+:root {
+  --color-principal: #2e7d6b;
+  --color-texto: #222;
+  --color-fondo: #f5f5f5;
+  --color-claro: #fff;
+  --ancho-maximo: 60rem;
+}

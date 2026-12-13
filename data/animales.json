@@ -1,0 +1,262 @@
+[
+  {
+    "id": 1,
+    "nombre": "Luna",
+    "especie": "Perro",
+    "raza": "Mestizo",
+    "sexo": "Hembra",
+    "edadMeses": 38,
+    "peso": 14.5,
+    "tamano": "Mediano",
+    "fechaIngreso": "2024-03-10",
+    "adoptado": false,
+    "vacunas": [
+      "Rabia",
+      "Moquillo",
+      "Parvovirus"
+    ],
+    "historia": "<p>Luna llegó al refugio después de que la encontraran <strong>atada a una farola</strong>.</p><p>Es tranquila, se lleva bien con otros perros y le encanta que le rasquen detrás de las orejas.</p>",
+    "imagen": "https://picsum.photos/seed/animal1/500/400"
+  },
+  {
+    "id": 2,
+    "nombre": "Simba",
+    "especie": "Gato",
+    "raza": "Común europeo",
+    "sexo": "Macho",
+    "edadMeses": 7,
+    "peso": 3.2,
+    "tamano": "Pequeño",
+    "fechaIngreso": "2026-10-02",
+    "adoptado": false,
+    "vacunas": [
+      "Trivalente"
+    ],
+    "historia": "<p>Simba nació en una colonia callejera. Es <em>muy juguetón</em> y algo travieso.</p><p>Ideal para una casa con tiempo para jugar.</p>",
+    "imagen": "https://picsum.photos/seed/animal2/500/400"
+  },
+  {
+    "id": 3,
+    "nombre": "Toby",
+    "especie": "Perro",
+    "raza": "Galgo español",
+    "sexo": "Macho",
+    "edadMeses": 72,
+    "peso": 27,
+    "tamano": "Grande",
+    "fechaIngreso": "2023-11-20",
+    "adoptado": false,
+    "vacunas": [
+      "Rabia",
+      "Moquillo"
+    ],
+    "historia": "<p>Toby fue abandonado al terminar la temporada de caza.</p><p>Es <strong>muy cariñoso</strong> y pasa el día durmiendo en el sofá. Necesita paseos tranquilos.</p>",
+    "imagen": "https://picsum.photos/seed/animal3/500/400"
+  },
+  {
+    "id": 4,
+    "nombre": "Nala",
+    "especie": "Gato",
+    "raza": "Siamés",
+    "sexo": "Hembra",
+    "edadMeses": 26,
+    "peso": 4.1,
+    "tamano": "Pequeño",
+    "fechaIngreso": "2025-06-15",
+    "adoptado": true,
+    "vacunas": [
+      "Trivalente",
+      "Leucemia felina"
+    ],
+    "historia": "<p>Nala vino de una casa con demasiados gatos. Es <em>habladora</em> y muy curiosa.</p>",
+    "imagen": "https://picsum.photos/seed/animal4/500/400"
+  },
+  {
+    "id": 5,
+    "nombre": "Copito",
+    "especie": "Conejo",
+    "raza": "Belier",
+    "sexo": "Macho",
+    "edadMeses": 14,
+    "peso": 1.8,
+    "tamano": "Pequeño",
+    "fechaIngreso": "2026-04-01",
+    "adoptado": false,
+    "vacunas": [],
+    "historia": "<p>Copito tiene las orejas caídas y un carácter <strong>dulce</strong>.</p><p>Necesita espacio para correr fuera de la jaula varias horas al día.</p>",
+    "imagen": "https://picsum.photos/seed/animal5/500/400"
+  },
+  {
+    "id": 6,
+    "nombre": "Rocky",
+    "especie": "Perro",
+    "raza": "Pitbull",
+    "sexo": "Macho",
+    "edadMeses": 54,
+    "peso": 29.5,
+    "tamano": "Grande",
+    "fechaIngreso": "2024-09-08",
+    "adoptado": false,
+    "vacunas": [
+      "Rabia",
+      "Moquillo",
+      "Parvovirus"
+    ],
+    "historia": "<p>Rocky es un perro <strong>muy noble</strong> con las personas.</p><p>Debe ser el único perro de la casa y su adoptante necesita licencia de PPP.</p>",
+    "imagen": "https://picsum.photos/seed/animal6/500/400"
+  },
+  {
+    "id": 7,
+    "nombre": "Kiwi",
+    "especie": "Pájaro",
+    "raza": "Agapornis",
+    "sexo": "Hembra",
+    "edadMeses": 20,
+    "peso": 0.05,
+    "tamano": "Pequeño",
+    "fechaIngreso": "2026-08-22",
+    "adoptado": false,
+    "vacunas": [],
+    "historia": "<p>Kiwi se escapó de una casa y nadie la reclamó.</p><p>Es <em>muy sociable</em> y silba cuando oye música.</p>",
+    "imagen": "https://picsum.photos/seed/animal7/500/400"
+  },
+  {
+    "id": 8,
+    "nombre": "Bimba",
+    "especie": "Perro",
+    "raza": "Bodeguero",
+    "sexo": "Hembra",
+    "edadMeses": 130,
+    "peso": 7.5,
+    "tamano": "Pequeño",
+    "fechaIngreso": "2022-05-30",
+    "adoptado": false,
+    "vacunas": [
+      "Rabia"
+    ],
+    "historia": "<p>Bimba tiene casi once años y lleva <strong>más tiempo que nadie</strong> en el refugio.</p><p>Solo busca un sofá y alguien que la quiera en su vejez.</p>",
+    "imagen": "https://picsum.photos/seed/animal8/500/400"
+  },
+  {
+    "id": 9,
+    "nombre": "Nube",
+    "especie": "Gato",
+    "raza": "Persa",
+    "sexo": "Hembra",
+    "edadMeses": 48,
+    "peso": 3.9,
+    "tamano": "Pequeño",
+    "fechaIngreso": "2025-02-11",
+    "adoptado": false,
+    "vacunas": [
+      "Trivalente"
+    ],
+    "historia": "<p>Nube necesita que la cepillen <em>a diario</em>. Es tranquila e independiente.</p>",
+    "imagen": "https://picsum.photos/seed/animal9/500/400"
+  },
+  {
+    "id": 10,
+    "nombre": "Pancho",
+    "especie": "Cerdo vietnamita",
+    "raza": "Vietnamita",
+    "sexo": "Macho",
+    "edadMeses": 36,
+    "peso": 45,
+    "tamano": "Mediano",
+    "fechaIngreso": "2024-12-01",
+    "adoptado": false,
+    "vacunas": [
+      "Peste porcina"
+    ],
+    "historia": "<p>Pancho fue un regalo de cumpleaños que <strong>creció más de lo esperado</strong>.</p><p>Es listo, limpio y aprende trucos con facilidad. Necesita jardín.</p>",
+    "imagen": "https://picsum.photos/seed/animal10/500/400"
+  },
+  {
+    "id": 11,
+    "nombre": "Max",
+    "especie": "Perro",
+    "raza": "Pastor alemán",
+    "sexo": "Macho",
+    "edadMeses": 5,
+    "peso": 12,
+    "tamano": "Grande",
+    "fechaIngreso": "2026-11-18",
+    "adoptado": false,
+    "vacunas": [
+      "Moquillo"
+    ],
+    "historia": "<p>Max es un cachorro lleno de energía. <em>Aún está aprendiendo</em> a pasear con correa.</p>",
+    "imagen": "https://picsum.photos/seed/animal11/500/400"
+  },
+  {
+    "id": 12,
+    "nombre": "Fito",
+    "especie": "Hurón",
+    "raza": "Albino",
+    "sexo": "Macho",
+    "edadMeses": 30,
+    "peso": 1.1,
+    "tamano": "Pequeño",
+    "fechaIngreso": "2025-09-03",
+    "adoptado": true,
+    "vacunas": [
+      "Rabia",
+      "Moquillo"
+    ],
+    "historia": "<p>Fito es inquieto y <strong>muy curioso</strong>: hay que vigilarle porque se mete en cualquier hueco.</p>",
+    "imagen": "https://picsum.photos/seed/animal12/500/400"
+  },
+  {
+    "id": 13,
+    "nombre": "Canela",
+    "especie": "Perro",
+    "raza": "Mestizo",
+    "sexo": "Hembra",
+    "edadMeses": 12,
+    "peso": 9,
+    "tamano": "Mediano",
+    "fechaIngreso": "2026-07-07",
+    "adoptado": false,
+    "vacunas": [
+      "Rabia",
+      "Moquillo",
+      "Parvovirus"
+    ],
+    "historia": "<p>Canela apareció en una gasolinera. Es <em>tímida</em> al principio pero muy leal.</p>",
+    "imagen": "https://picsum.photos/seed/animal13/500/400"
+  },
+  {
+    "id": 14,
+    "nombre": "Garfield",
+    "especie": "Gato",
+    "raza": "Común europeo",
+    "sexo": "Macho",
+    "edadMeses": 96,
+    "peso": 6.8,
+    "tamano": "Mediano",
+    "fechaIngreso": "2023-08-14",
+    "adoptado": false,
+    "vacunas": [
+      "Trivalente"
+    ],
+    "historia": "<p>Garfield es grande, perezoso y <strong>adora la comida</strong>.</p><p>Está a dieta, así que nada de premios a escondidas.</p>",
+    "imagen": "https://picsum.photos/seed/animal14/500/400"
+  },
+  {
+    "id": 15,
+    "nombre": "Pelusa",
+    "especie": "Conejo",
+    "raza": "Cabeza de león",
+    "sexo": "Hembra",
+    "edadMeses": 40,
+    "peso": 1.6,
+    "tamano": "Pequeño",
+    "fechaIngreso": "2025-11-28",
+    "adoptado": false,
+    "vacunas": [
+      "Mixomatosis"
+    ],
+    "historia": "<p>Pelusa tiene el pelo largo alrededor de la cara. Es <em>tranquila</em> y le gusta que la cojan.</p>",
+    "imagen": "https://picsum.photos/seed/animal15/500/400"
+  }
+]
