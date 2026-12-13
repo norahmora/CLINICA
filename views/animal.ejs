@@ -31,28 +31,31 @@
           <img src="<%= animal.imagen %>" alt="Foto de <%= animal.nombre %>">
         </figure>
 
-        <%# Derecha: tabla de datos (dt = nombre del dato, dd = valor) %>
-        <dl class="detalle-datos">
-          <dt>Especie</dt><dd><%= animal.especie %></dd>
-          <dt>Raza</dt><dd><%= animal.raza %></dd>
-          <dt>Sexo</dt><dd><%= animal.sexo %></dd>
-          <dt>Edad</dt><dd><%= Math.floor(animal.edadMeses / 12) %> años y <%= animal.edadMeses % 12 %> meses</dd>
-          <dt>Peso</dt><dd><%= animal.peso %> kg</dd>
-          <dt>Tamaño</dt><dd><%= animal.tamano %></dd>
-          <dt>Fecha de ingreso</dt><dd><%= animal.fechaIngreso %></dd>
-          <dt>Estado</dt><dd><%= animal.adoptado ? 'Adoptado' : 'En adopción' %></dd>
-        </dl>
-      </div>
+        <%# Derecha: tabla de datos y, debajo, la casilla de adoptado %>
+        <div class="detalle-info">
+          <%# Tabla de datos (dt = nombre del dato, dd = valor) %>
+          <dl class="detalle-datos">
+            <dt>Especie</dt><dd><%= animal.especie %></dd>
+            <dt>Raza</dt><dd><%= animal.raza %></dd>
+            <dt>Sexo</dt><dd><%= animal.sexo %></dd>
+            <dt>Edad</dt><dd><%= Math.floor(animal.edadMeses / 12) %> años y <%= animal.edadMeses % 12 %> meses</dd>
+            <dt>Peso</dt><dd><%= animal.peso %> kg</dd>
+            <dt>Tamaño</dt><dd><%= animal.tamano %></dd>
+            <dt>Fecha de ingreso</dt><dd><%= animal.fechaIngreso %></dd>
+            <dt>Estado</dt><dd><%= animal.adoptado ? 'Adoptado' : 'En adopción' %></dd>
+          </dl>
 
-      <%# Solo voluntarios: casilla para marcar el animal como adoptado (se envía al cambiarla) %>
-      <% if (usuario && usuario.role === 'voluntario') { %>
-        <form action="/animal/<%= animal.id %>/adoptado" method="post" id="form-adoptado">
-          <label for="adoptado">
-            <input type="checkbox" id="adoptado" name="adoptado" <%= animal.adoptado ? 'checked' : '' %>>
-            Adoptado
-          </label>
-        </form>
-      <% } %>
+          <%# Solo voluntarios: casilla para marcar el animal como adoptado (se envía al cambiarla) %>
+          <% if (usuario && usuario.role === 'voluntario') { %>
+            <form action="/animal/<%= animal.id %>/adoptado" method="post" id="form-adoptado">
+              <label for="adoptado" class="casilla-adoptado">
+                <input type="checkbox" id="adoptado" name="adoptado" <%= animal.adoptado ? 'checked' : '' %>>
+                Adoptado
+              </label>
+            </form>
+          <% } %>
+        </div>
+      </div>
 
       <%# Vacunas %>
       <h2>Vacunas</h2>

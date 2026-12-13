@@ -9,7 +9,7 @@
     "peso": 14.5,
     "tamano": "Mediano",
     "fechaIngreso": "2024-03-10",
-    "adoptado": false,
+    "adoptado": true,
     "vacunas": [
       "Rabia",
       "Moquillo",
